@@ -1,6 +1,7 @@
 package com.codedotorg;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -93,6 +94,7 @@ public class UrbanExplorer {
 
         if (!newCity.isEmpty()) {
             cities.add(new City(newCity));
+            sortCities();
             refreshList();
             inputField.clear();
         }
@@ -102,8 +104,7 @@ public class UrbanExplorer {
      * Sorts the cities in the 'cities' list based on their names.
      */
     public void sortCities() {
-        
-
+        Collections.sort(cities, (a, b) -> a.getName().compareTo(b.getName()));
     }
 
     /**
